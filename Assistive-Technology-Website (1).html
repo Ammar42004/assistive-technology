@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-contrast="normal" data-motion="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistive Technology · A LANC 2085 Project</title>
+<meta name="claude:search" content="A seven-page academic research website about assistive technology in education, built by Instructional and Learning Technology students. It has a sidebar menu, interview transcripts, research questions, resource links, team reflections, a feedback form and an accessibility toolbar (text size, contrast, dark mode, reduced motion). Navy, teal and warm white academic design.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* Assistive Technology – LANC 2085 research site */
+:root{
+  --navy:#14264b; --navy2:#1f3d73; --teal:#0b7a7a; --teal2:#0a6262; --tealSoft:#d8efee;
+  --bg:#fbf8f3; --surface:#ffffff; --beige:#efe6d6; --beige2:#f6efe3;
+  --ink:#1b2437; --muted:#4b566b; --line:#e3d9c7; --accent:#b8791f;
+  --sidebar:#14264b; --sidebarInk:#eaf0fb; --shadow:0 6px 24px rgba(20,38,75,.08); --shadow2:0 14px 36px rgba(20,38,75,.16);
+  --r:18px; --fs:100%;
+  --focus:#d97706;
+}
+html[data-theme="dark"]{
+  --bg:#0d1524; --surface:#15213a; --beige:#1c2a45; --beige2:#111c31; --ink:#edf1f8; --muted:#b4bfd3; --line:#2a3a5c;
+  --teal:#4fd1c5; --teal2:#7fe3d9; --tealSoft:#12353b; --navy:#a9c4ff; --navy2:#8fb3ff; --sidebar:#0a1120; --accent:#f2b45a;
+  --shadow:0 6px 24px rgba(0,0,0,.35); --shadow2:0 14px 36px rgba(0,0,0,.5);
+}
+html[data-contrast="high"]{
+  --bg:#000; --surface:#000; --beige:#000; --beige2:#000; --ink:#fff; --muted:#fff; --line:#fff; --teal:#ffe600; --teal2:#ffe600; --tealSoft:#000;
+  --navy:#fff; --navy2:#ffe600; --sidebar:#000; --sidebarInk:#fff; --accent:#ffe600; --shadow:none; --shadow2:none; --focus:#00ffff;
+}
+html[data-contrast="high"] .card,html[data-contrast="high"] .btn,html[data-contrast="high"] .chip,html[data-contrast="high"] details,html[data-contrast="high"] input,html[data-contrast="high"] textarea{border:2px solid #fff}
+html[data-contrast="high"] .btn.primary{background:#ffe600;color:#000;border-color:#ffe600}
+html[data-contrast="high"] .hero{background:#000;border:2px solid #fff}
+html[data-contrast="high"] .hero h1,html[data-contrast="high"] .hero p,html[data-contrast="high"] .page-head h1,html[data-contrast="high"] .page-head p{color:#fff}
+html[data-contrast="high"] .page-head{background:#000;border:2px solid #fff}
+html[data-contrast="high"] a{text-decoration:underline}
+html[data-contrast="high"] .badge{background:#000;border:1px solid #fff}
+html[data-contrast="high"] .logo-badge{border:2px solid #fff}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;font-size:1rem;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;color:var(--navy);line-height:1.2;margin:0 0 .5em;font-weight:650;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,4.2vw,3.1rem)} h2{font-size:clamp(1.5rem,2.6vw,2rem)} h3{font-size:1.25rem} h4{font-size:1.05rem}
+p{margin:0 0 1rem} a{color:var(--teal2);text-underline-offset:3px}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:200;transition:top .2s}
+.skip:focus{top:12px}
+/* layout */
+.shell{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sidebar);color:var(--sidebarInk);padding:26px 20px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.logo-badge{width:92px;height:108px;background:#fff;border-radius:16px;display:grid;place-items:center;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.logo-badge img{width:100%;height:100%;object-fit:contain}
+.brand-title{font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:650;color:#fff;line-height:1.15}
+.brand-sub{font-size:.78rem;color:#b9c7e2;letter-spacing:.02em}
+html[data-theme="dark"] .brand-title{color:#fff}
+.nav{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.nav a{display:flex;align-items:center;gap:12px;color:var(--sidebarInk);text-decoration:none;padding:11px 14px;border-radius:12px;font-weight:500;font-size:.96rem;transition:background .2s,transform .2s}
+.nav a svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.nav a:hover{background:rgba(255,255,255,.1);transform:translateX(3px)}
+.nav a[aria-current="page"]{background:#0b7a7a;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+html[data-theme="dark"] .nav a[aria-current="page"]{background:#4fd1c5;color:#06222a}
+html[data-contrast="high"] .nav a[aria-current="page"]{background:#ffe600;color:#000}
+.side-foot{margin-top:auto;font-size:.78rem;color:#b9c7e2;text-align:center}
+.topbar{display:none}
+main{min-width:0;padding:0 0 0}
+.page{display:none;animation:fadeIn .5s ease both}
+.page.active{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 40px 40px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-motion="reduced"] .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* hero + headers */
+.hero{margin:26px 40px 0;border-radius:28px;background:linear-gradient(135deg,#14264b 0%,#1f3d73 55%,#0b7a7a 130%);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding:48px;overflow:hidden;position:relative;box-shadow:var(--shadow2)}
+.hero h1{color:#fff;margin-bottom:.35em}
+.hero p{color:#dbe6f8;font-size:1.1rem}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8ae8df;margin-bottom:10px}
+.hero svg{width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.3))}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.96rem;text-decoration:none;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+html[data-theme="dark"] .btn.primary{color:#06222a}
+.btn.light{border-color:rgba(255,255,255,.7);color:#fff}
+.btn.light.fill{background:#fff;color:var(--navy);border-color:#fff}
+.btn.sm{padding:8px 14px;font-size:.88rem}
+.page-head{margin:26px 40px 0;border-radius:26px;padding:42px 44px;background:linear-gradient(120deg,var(--beige) 0%,var(--tealSoft) 130%);border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.page-head p{color:var(--muted);max-width:60ch;margin:0;font-size:1.08rem}
+.page-head svg.deco{width:170px;height:auto;opacity:.95}
+.section{margin-top:42px}
+.section>h2{display:flex;align-items:center;gap:12px}
+.section>h2::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+.lead{font-size:1.12rem;color:var(--muted);max-width:75ch}
+/* cards */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.card.hover:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.icon-bubble{width:50px;height:50px;border-radius:15px;background:var(--tealSoft);color:var(--teal2);display:grid;place-items:center;margin-bottom:14px}
+.icon-bubble svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{display:inline-block;background:var(--tealSoft);color:var(--teal2);font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:999px;letter-spacing:.02em}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .2s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+html[data-theme="dark"] .chip[aria-selected="true"],html[data-theme="dark"] .chip[aria-pressed="true"]{color:#0d1524}
+html[data-contrast="high"] .chip[aria-selected="true"],html[data-contrast="high"] .chip[aria-pressed="true"]{background:#ffe600;color:#000;border-color:#ffe600}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.pill-quote{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--navy);border-left:4px solid var(--teal);padding:4px 0 4px 16px;margin:0 0 16px}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;font-size:1.9rem;font-weight:650;color:#fff;flex:none;box-shadow:0 6px 16px rgba(20,38,75,.25)}
+.av1{background:linear-gradient(135deg,#14264b,#1f3d73)} .av2{background:linear-gradient(135deg,#0b7a7a,#0e9c9c)} .av3{background:linear-gradient(135deg,#b8791f,#d89a3d)} .av4{background:linear-gradient(135deg,#5a3d8a,#7b5bb5)}
+.person{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.person h3{margin:0}
+.meta{color:var(--muted);font-size:.92rem;margin:0}
+/* tabs */
+.tablist{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tabpanel[hidden]{display:none}
+.tabpanel{animation:fadeIn .35s ease both}
+/* disclosure */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+details>summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--navy);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--teal2);transition:transform .2s}
+details[open]>summary::after{content:"–"}
+details>.body{padding:0 20px 18px}
+details details{background:var(--beige2)}
+.qa{margin:0 0 16px}
+.qa .q{font-weight:700;color:var(--navy);margin-bottom:4px}
+.qa .a{margin:0;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.facts span{background:var(--beige2);border:1px solid var(--line);padding:4px 12px;border-radius:999px;font-size:.85rem}
+/* lists */
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li::before{content:"";position:absolute;left:4px;top:1.05em;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+ol.q-list{padding-left:1.3rem;margin:0} ol.q-list li{margin-bottom:10px}
+/* infographic */
+.infog{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ig{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px;text-align:center;transition:transform .25s,box-shadow .25s}
+.ig:hover,.ig:focus-within{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.dots{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--teal);display:inline-block;position:relative}
+.dot.adv{background:var(--accent)}
+.bignum{font-family:"Fraunces",Georgia,serif;font-size:2.8rem;font-weight:700;color:var(--navy);line-height:1}
+.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 0;margin:20px 0 0;border-bottom:1px solid var(--line)}
+.toc .chip-row{margin:0}
+.bar{height:14px;border-radius:999px;background:var(--beige);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--navy2));width:0;transition:width 1s ease}
+/* resources */
+.res-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 16px}
+.search svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2}
+.search input{flex:1;border:0;background:transparent;padding:10px 0;font:inherit;color:var(--ink);outline:none}
+.search:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.res-card{display:flex;flex-direction:column;gap:6px}
+.res-card .actions{margin-top:auto;padding-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.cap{color:var(--muted);font-size:.9rem}
+/* feedback */
+.feedback{margin:60px 40px 0;border-radius:28px;background:linear-gradient(135deg,var(--beige) 0%,var(--tealSoft) 140%);border:1px solid var(--line);padding:42px}
+.stars{display:flex;gap:6px;border:0;padding:0;margin:0 0 6px}
+.stars input{position:absolute;opacity:0;pointer-events:none}
+.stars label{cursor:pointer;color:var(--line);transition:transform .15s,color .15s}
+.stars label svg{width:40px;height:40px;stroke:var(--accent);stroke-width:1.6;fill:transparent;stroke-linejoin:round}
+.stars label.on svg{fill:var(--accent)}
+.stars label:hover{transform:scale(1.12)}
+.stars input:focus-visible+label{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.field{margin-bottom:18px}
+.field>label,.field>legend{display:block;font-weight:600;margin-bottom:6px;color:var(--navy)}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:130px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.msg{padding:14px 18px;border-radius:14px;margin-top:16px;font-weight:500}
+.msg.ok{background:var(--tealSoft);color:var(--teal2);border:1px solid var(--teal)}
+.msg.warn{background:#fff4de;color:#6b4300;border:1px solid #e3b25c}
+html[data-theme="dark"] .msg.warn{background:#3a2c10;color:#ffd896}
+html[data-contrast="high"] .msg{background:#000;color:#fff;border:2px solid #fff}
+.err{color:#b42318;font-weight:600;font-size:.92rem;margin-top:4px}
+html[data-theme="dark"] .err{color:#ff9b8f}
+/* footer */
+footer{margin-top:60px;padding:30px 40px 38px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.92rem}
+/* toolbar */
+.a11y-toggle{position:fixed;right:18px;bottom:18px;z-index:120;width:56px;height:56px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow2)}
+html[data-theme="dark"] .a11y-toggle{background:var(--teal);color:#06222a}
+html[data-contrast="high"] .a11y-toggle{background:#ffe600;color:#000;border:2px solid #fff}
+.a11y-toggle svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.a11y-panel{position:fixed;right:18px;bottom:88px;z-index:120;width:min(330px,calc(100vw - 36px));background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow2);padding:20px}
+.a11y-panel[hidden]{display:none}
+.a11y-panel h2{font-size:1.15rem;margin-bottom:12px}
+.a11y-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.a11y-row>span{font-weight:600;font-size:.94rem}
+.a11y-btns{display:flex;gap:8px}
+.a11y-btns button,.a11y-switch{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;min-width:44px}
+.a11y-switch[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+html[data-theme="dark"] .a11y-switch[aria-pressed="true"]{color:#0d1524}
+html[data-contrast="high"] .a11y-switch[aria-pressed="true"]{background:#ffe600;color:#000}
+.a11y-panel .reset{width:100%;margin-top:4px}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(10,17,32,.6);z-index:150;display:grid;place-items:center;padding:20px}
+.overlay[hidden]{display:none}
+.modal{background:var(--surface);color:var(--ink);border-radius:20px;max-width:720px;width:100%;max-height:85vh;overflow:auto;padding:26px;border:1px solid var(--line)}
+.fb-item{border-bottom:1px solid var(--line);padding:12px 0}
+/* responsive */
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.infog{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:140;transform:translateX(-105%);transition:transform .3s}
+  .sidebar.open{transform:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:60;background:var(--sidebar);color:#fff;padding:10px 16px}
+  .topbar strong{font-family:"Fraunces",Georgia,serif;font-size:1.1rem;color:#fff}
+  .topbar button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+  .topbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:130}
+  .scrim[hidden]{display:none}
+  .hero{grid-template-columns:1fr;padding:30px 24px;margin:18px 16px 0}
+  .page-head{margin:18px 16px 0;padding:28px 24px;grid-template-columns:1fr}
+  .page-head svg.deco{display:none}
+  .wrap{padding:26px 16px 30px}
+  .feedback{margin:44px 16px 0;padding:26px 20px}
+  footer{padding:24px 16px 80px}
+}
+@media (max-width:640px){.g2,.g3,.g4,.infog{grid-template-columns:1fr}.person{flex-direction:column;align-items:flex-start}}
+@media print{.sidebar,.topbar,.a11y-toggle,.a11y-panel{display:none}.shell{display:block}.page{display:block!important}}
+
+.chip svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card svg:not([class]){}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="topbar"><button id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><strong>Assistive Technology</strong><span style="width:44px"></span></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+ <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+  <div class="brand"><div class="logo-badge"><img src="data:image/png;base64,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" alt="Sultan Qaboos University logo"></div>
+   <div class="brand-title">Assistive Technology</div><div class="brand-sub">A LANC 2085 Project Exploring Assistive Technology in Education</div></div>
+  <nav class="nav" id="nav" aria-label="Main pages"></nav>
+  <div class="side-foot">Sultan Qaboos University<br>College of Education</div>
+ </aside>
+ <main id="main" tabindex="-1">
+  <div class="page" id="page-home"></div>
+  <div class="page" id="page-about"></div>
+  <div class="page" id="page-philosophy"></div>
+  <div class="page" id="page-research"></div>
+  <div class="page" id="page-instruments"></div>
+  <div class="page" id="page-resources"></div>
+  <div class="page" id="page-reflections"></div>
+  <footer>
+   <span>Assistive Technology · A LANC 2085 Project · Sultan Qaboos University</span>
+   <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm primary" type="button" data-open-feedback>Feedback</button><button class="btn sm" type="button" id="fb-review" hidden>Review feedback (team only)</button></span>
+  </footer>
+ </main>
+</div>
+
+<button class="a11y-toggle" id="a11y-toggle" aria-label="Accessibility tools" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5v5M12 13.5l-3.5 7M12 13.5l3.5 7"/></svg></button>
+<div class="a11y-panel" id="a11y-panel" role="region" aria-label="Accessibility toolbar" hidden>
+ <h2>Accessibility</h2>
+ <div class="a11y-row"><span>Text size</span><div class="a11y-btns"><button id="a11y-dec" aria-label="Decrease text size">A−</button><span id="a11y-size" aria-live="polite" style="min-width:48px;text-align:center;font-weight:600">100%</span><button id="a11y-inc" aria-label="Increase text size">A+</button></div></div>
+ <div class="a11y-row"><span>High contrast</span><button class="a11y-switch" id="a11y-contrast" aria-pressed="false">On/Off</button></div>
+ <div class="a11y-row"><span>Light / Dark mode</span><button class="a11y-switch" id="a11y-theme" aria-pressed="false">Light</button></div>
+ <div class="a11y-row"><span>Reduce animations</span><button class="a11y-switch" id="a11y-motion" aria-pressed="false">On/Off</button></div>
+ <button class="btn sm reset" id="a11y-reset" type="button">Reset preferences</button>
+</div>
+<div class="overlay" id="fb-overlay" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="fb-modal-h"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="fb-modal-h" style="margin:0">Visitor feedback</h2><button class="btn sm" id="fb-close" type="button">Close</button></div><div id="fb-modal-body"></div></div></div>
+
+<script>window.__interviews=[
+{
+"part": 1,
+"title": "Hearing Impairment",
+"interviews": [
+{
+"n": 1,
+"student": "Student A",
+"qa": [
+{
+"q": "What kind of technology or apps do you use to help you follow lectures and communicate with others?",
+"a": "I mainly use hearing aids and an application called Google Live Transcribe. During lectures, I usually place my phone on the desk so that the application can convert the lecturer’s speech into written text. I also prefer sitting in the front row because it helps me hear more clearly and understand the lecturer through facial expressions. Sometimes, I ask my classmates to share their notes if I miss any important information."
+},
+{
+"q": "How well does your technology work in a noisy classroom or during a fast-paced lecture?",
+"a": "It works quite well when the lecturer speaks clearly and the classroom is quiet. However, when students start talking or the lecturer speaks quickly, the application sometimes produces incorrect words or misses complete sentences. I also face difficulties with technical terms, especially when the lecturer switches between Arabic and English. In one-to-one conversations, the application is much more accurate because there is usually less background noise."
+},
+{
+"q": "What is the biggest challenge you face when using technology to communicate during group projects or discussions?",
+"a": "My biggest challenge is when several students speak at the same time. The application cannot always separate their voices, so I sometimes struggle to understand who is saying what. During group projects, I usually ask my classmates to speak one at a time or share their main ideas through WhatsApp. This makes communication easier and helps me contribute to the discussion."
+},
+{
+"q": "How does this technology affect the way you participate and feel during class?",
+"a": "It makes me feel more confident and independent because I do not have to ask my classmates to repeat everything. I feel more comfortable answering questions when I understand what the lecturer is discussing. However, constantly looking at my phone and then looking back at the presentation can be tiring, especially during long lectures."
+}
+],
+"university": "Sultan Qaboos University",
+"disability": "Moderate Hearing Loss",
+"year": "Third Year",
+"tech": "Hearing Aids and Google Live Transcribe"
+},
+{
+"n": 2,
+"student": "Student B",
+"qa": [
+{
+"q": "What kind of technology or apps do you use to help you follow lectures and communicate with others?",
+"a": "I depend mainly on speech-to-text applications because I have difficulty understanding spoken language, even when I am sitting close to the lecturer. I use Google Live Transcribe on my phone and live captions during online classes when they are available. I also communicate through written messages and sometimes use sign language with people who understand it. Having lecture slides before class makes a significant difference for me."
+},
+{
+"q": "How well does your technology work in a noisy classroom or during a fast-paced lecture?",
+"a": "Honestly, it depends on the situation. When I communicate with one person in a quiet place, I can understand most of the conversation through the application. In large lecture halls, however, the sound is sometimes unclear, especially when the lecturer moves around the classroom. There is also a delay between what the lecturer says and what appears on my screen. Sometimes, by the time I finish reading a sentence, the lecturer has already moved to another topic."
+},
+{
+"q": "What is the biggest challenge you face when using technology to communicate during group projects or discussions?",
+"a": "The most difficult part is participating at the right time. Sometimes I am still reading what someone has said while the other students have already started discussing another idea. I remember one group meeting when I wanted to suggest something, but the discussion moved on before I could respond. I prefer using shared documents and written group chats because they give me enough time to understand and express my ideas."
+},
+{
+"q": "How does this technology affect the way you participate and feel during class?",
+"a": "It has made university life much easier for me. Without it, I would miss a large amount of information during lectures. However, I sometimes feel isolated when everyone is laughing or responding to something that I have not understood yet. I think having more accurate live captions and lecturers who are aware of communication difficulties would help me participate more actively."
+}
+],
+"university": "Sultan Qaboos University",
+"disability": "Severe Hearing Loss",
+"year": "Second Year",
+"tech": "Speech-to-Text Applications and Live Captions"
+}
+]
+},
+{
+"part": 2,
+"title": "Motor and Physical Impairment",
+"interviews": [
+{
+"n": 3,
+"student": "Student C",
+"qa": [
+{
+"q": "What kind of equipment or technology helps you move around campus and access your classes?",
+"a": "I use a manual wheelchair to move around the university. Ramps, elevators and accessible entrances are very important for me because they allow me to reach classrooms independently. I also use my phone to check classroom locations and plan my route before leaving for a lecture. When I have two classes in different buildings, I usually leave a little earlier to give myself enough time."
+},
+{
+"q": "What physical accommodations or devices do you find most helpful when working inside the university classrooms and labs?",
+"a": "I find adjustable desks and classrooms with enough space between seats particularly helpful. Some traditional classroom desks are difficult to use because I cannot position my wheelchair comfortably underneath them. In computer labs, I prefer workstations that provide enough space for my wheelchair and allow me to reach the keyboard and mouse easily. These arrangements help me complete my assignments without depending on someone else."
+},
+{
+"q": "What are the most common physical barriers or obstacles you encounter on a normal university day?",
+"a": "The biggest difficulty for me is travelling long distances between buildings, especially during hot weather. When moving along routes such as Culture Street and Knowledge Street, even a slightly uneven surface can make pushing my wheelchair more tiring. Crowded pathways between lectures can also slow me down. Another challenge is finding an accessible entrance when visiting a building for the first time."
+},
+{
+"q": "What improvements could the university make to campus accessibility to better support your daily life and independence?",
+"a": "I would suggest providing more shaded pathways, improving the maintenance of ramps and making accessible entrances easier to identify. It would also be helpful to have a digital campus map showing wheelchair-accessible routes, elevators and entrances. Inside classrooms, I would like to see more adjustable desks so that wheelchair users can choose where to sit instead of being limited to one particular area."
+}
+],
+"university": "Sultan Qaboos University",
+"disability": "Lower-Limb Mobility Impairment",
+"year": "Fourth Year",
+"tech": "Manual Wheelchair and Accessible Computer Equipment"
+},
+{
+"n": 4,
+"student": "Student D",
+"qa": [
+{
+"q": "What kind of equipment or technology helps you move around campus and access your classes?",
+"a": "I use an electric wheelchair because walking long distances and operating a manual wheelchair would be difficult for me. It allows me to travel between university buildings with less physical effort. I also use my smartphone to communicate with classmates and access course materials through Moodle. For academic tasks, I sometimes use voice typing because writing and typing for long periods can be uncomfortable."
+},
+{
+"q": "What physical accommodations or devices do you find most helpful when working inside the university classrooms and labs?",
+"a": "The most helpful devices for me are an adaptive mouse and voice-typing software. They allow me to complete assignments and prepare documents more independently. I also benefit from adjustable tables because my electric wheelchair is slightly larger than a standard wheelchair. In some situations, I need assistance moving chairs or adjusting equipment before I can start working."
+},
+{
+"q": "What are the most common physical barriers or obstacles you encounter on a normal university day?",
+"a": "Heavy doors are one of the most common challenges because opening a door while controlling my wheelchair can be difficult. Narrow spaces and crowded pathways are also challenging, particularly when moving between lectures along Culture Street and Knowledge Street. Sometimes, I have to take a longer route to reach an accessible entrance. Inside classrooms, fixed seating arrangements can make it difficult for me to join group activities."
+},
+{
+"q": "What improvements could the university make to campus accessibility to better support your daily life and independence?",
+"a": "I would like the university to provide more automatic doors, accessible computer workstations and adjustable furniture. It would also be useful to have designated charging points for electric wheelchairs in different university buildings. Another improvement would be providing training for lecturers and laboratory staff on how to support students with physical disabilities and use adaptive technologies effectively."
+}
+],
+"university": "Sultan Qaboos University",
+"disability": "Physical Impairment Affecting Mobility and Hand Movement",
+"year": "Third Year",
+"tech": "Electric Wheelchair, Adaptive Mouse and Voice Typing"
+}
+]
+},
+{
+"part": 3,
+"title": "Visual Impairment – Blindness",
+"interviews": [
+{
+"n": 5,
+"student": "Student E",
+"qa": [
+{
+"q": "What kind of technology or software do you use to help you read course materials and navigate your devices?",
+"a": "I mainly use NVDA on my laptop and VoiceOver on my iPhone. These screen readers convert written information into speech, which allows me to read documents, access Moodle, check my university email and complete assignments independently. I also use keyboard shortcuts instead of a mouse to navigate websites and applications. Sometimes, I use optical character recognition (OCR) applications to convert printed materials into readable digital text."
+},
+{
+"q": "What is the most helpful feature of the technology you use for studying?",
+"a": "The most helpful feature is the ability to navigate documents using headings and keyboard shortcuts. For example, when I have a long academic article, I can move directly between sections without listening to the entire document. I can also adjust the reading speed, which helps me review course materials more efficiently before exams. The search function is particularly useful when conducting research through online academic databases."
+},
+{
+"q": "Can you share an experience where your technology struggled to access a university document or website? What did you do?",
+"a": "I remember receiving a PDF from one of my lecturers that contained scanned textbook pages. My screen reader could not recognize the text because the pages were saved as images. I tried using an OCR application, but some words were incorrectly recognized, especially Arabic words. Eventually, I contacted the lecturer and requested an accessible version of the document. This experience delayed my preparation for the lecture."
+},
+{
+"q": "How could professors change the way they share materials to make them easier for your technology to process?",
+"a": "I would appreciate it if professors provided accessible Word documents or searchable PDF files instead of scanned images. They could also use proper headings, descriptive links and alternative text for pictures and diagrams. Sharing materials before lectures would give me enough time to check whether my screen reader can access them and resolve any difficulties before class."
+}
+],
+"university": "Sultan Qaboos University",
+"disability": "Total Blindness",
+"year": "Third Year",
+"tech": "NVDA Screen Reader and VoiceOver"
+},
+{
+"n": 6,
+"student": "Student F",
+"qa": [
+{
+"q": "What kind of technology or software do you use to help you read course materials and navigate your devices?",
+"a": "I use JAWS on my laptop for most of my academic activities. It helps me browse websites, read electronic books, prepare assignments and access online learning platforms. I also use a refreshable Braille display when working on assignments that require careful attention to spelling, punctuation or formatting. On my phone, I mainly depend on VoiceOver to communicate with classmates and receive university announcements."
+},
+{
+"q": "What is the most helpful feature of the technology you use for studying?",
+"a": "One of the most useful features is the ability to display a list of links and headings on a webpage. This makes it easier for me to locate assignments, download lecture materials and search for academic articles. I also find the Braille display helpful when proofreading my assignments because sometimes listening to a screen reader alone makes it difficult to notice small writing mistakes."
+},
+{
+"q": "Can you share an experience where your technology struggled to access a university document or website? What did you do?",
+"a": "During one of my courses, the lecturer uploaded a PowerPoint presentation containing several diagrams, charts and images without written descriptions. My screen reader could read the slide titles, but I could not understand the information presented visually. I asked one of my classmates to explain the diagrams and later discussed them with the lecturer during office hours. Although I managed to understand the lesson, I would have preferred to access the information independently."
+},
+{
+"q": "How could professors change the way they share materials to make them easier for your technology to process?",
+"a": "Professors could include written explanations of diagrams, charts and visual examples. During lectures, they could also describe what appears on the screen instead of using expressions such as “as you can see here.” I would also recommend checking the accessibility of PowerPoint presentations and online activities before uploading them. These small changes would make a significant difference to my learning experience."
+}
+],
+"university": "Sultan Qaboos University",
+"disability": "Total Blindness",
+"year": "Fourth Year",
+"tech": "JAWS Screen Reader and Refreshable Braille Display"
+}
+]
+},
+{
+"part": 4,
+"title": "Visual Impairment – Low Vision",
+"interviews": [
+{
+"n": 7,
+"student": "Student G",
+"qa": [
+{
+"q": "What kind of tools or device settings do you use to help you see and read text on your screens or on paper?",
+"a": "I usually use Windows Magnifier on my laptop and increase the font size on my phone. I also adjust the brightness and contrast depending on the lighting around me. When reading printed materials, I use a handheld magnifier or take a picture of the document using my phone so that I can enlarge the text. I prefer receiving digital materials because they give me more control over how the information appears."
+},
+{
+"q": "How does using these visual tools impact your energy and focus during long study sessions?",
+"a": "Screen magnification makes reading much easier and allows me to study for longer periods than I could without it. However, when I increase the magnification level, only a small part of the document appears on the screen. I have to move across the page repeatedly, which sometimes slows down my reading. After studying for around an hour, I usually need a short break because I start experiencing eye strain and difficulty concentrating."
+},
+{
+"q": "Are there any university websites, platforms, or physical handouts that are difficult to view even with your tools?",
+"a": "Yes, some PDF documents and PowerPoint presentations are difficult to read because they contain small fonts and too much information on one page. When I enlarge a scanned document, the text sometimes becomes blurry. I also find it difficult to read printed handouts that use light-colored text or have poor contrast. Some online activities require frequent horizontal scrolling when I increase the magnification."
+},
+{
+"q": "What is the biggest challenge you face when switching between reading physical papers and looking at digital screens in class?",
+"a": "The biggest challenge is the time I need to adjust between different materials. For example, when a lecturer distributes a printed worksheet while explaining something on the presentation screen, I have to switch between my handheld magnifier, laptop and the classroom screen. Sometimes I lose my place or miss part of the explanation. Receiving a digital copy of the worksheet before class would make this process much easier."
+}
+],
+"university": "Sultan Qaboos University",
+"disability": "Low Vision",
+"year": "Second Year",
+"tech": "Windows Magnifier and Handheld Magnifier"
+},
+{
+"n": 8,
+"student": "Student H",
+"qa": [
+{
+"q": "What kind of tools or device settings do you use to help you see and read text on your screens or on paper?",
+"a": "I mainly use ZoomText on my laptop because it allows me to enlarge text, change screen colors and highlight the mouse pointer. I usually prefer using a dark background with light-colored text because bright screens can make reading uncomfortable for me. For printed books and handouts, I use a portable electronic video magnifier that allows me to adjust the magnification and contrast according to my needs."
+},
+{
+"q": "How does using these visual tools impact your energy and focus during long study sessions?",
+"a": "These tools have improved my ability to study independently, especially when reading academic articles and preparing assignments. ZoomText helps me locate information more quickly, and changing the color settings reduces my visual discomfort. However, reading large amounts of text is still tiring. During longer study sessions, I sometimes switch to text-to-speech features so that I can continue studying while resting my eyes."
+},
+{
+"q": "Are there any university websites, platforms, or physical handouts that are difficult to view even with your tools?",
+"a": "I sometimes experience difficulties with online academic databases because they contain several menus, small icons and complicated page layouts. When I magnify the screen, it becomes difficult to understand the overall organization of the webpage. I also struggle with tables and graphs in research articles because enlarging them prevents me from seeing all the information at the same time. Printed materials with unclear images are another challenge."
+},
+{
+"q": "What is the biggest challenge you face when switching between reading physical papers and looking at digital screens in class?",
+"a": "The difference in brightness and text size is probably my biggest challenge. My laptop is already adjusted to suit my vision, but printed handouts usually have a white background and smaller text. I need additional time to adjust my electronic magnifier and locate the correct section. During fast-paced lectures, this can affect my concentration and make it difficult to follow the discussion. I would prefer lecturers to provide accessible digital versions of all classroom materials whenever possible"
+}
+],
+"university": "Sultan Qaboos University",
+"disability": "Low Vision with Light Sensitivity",
+"year": "Fourth Year",
+"tech": "ZoomText, Electronic Video Magnifier and High-Contrast Display"
+}
+]
+}
+];window.__reflections={
+"people": [
+{
+"name": "Fahad Al Zaabi",
+"sections": [
+{
+"q": "How would you describe your experience working on this project?",
+"paras": [
+"Working on this project was a valuable experience that helped me develop a deeper understanding of how assistive technology can support students with hearing impairments in higher education. My responsibility was to explore the effectiveness of speech-to-text applications in facilitating communication and academic participation.",
+"Before starting this project, I believed that converting spoken language into written text was sufficient to overcome most communication difficulties. However, reviewing academic literature and analysing different communication scenarios helped me understand the importance of transcription accuracy, response time, and classroom conditions.",
+"Working with my group members also allowed me to understand accessibility from different perspectives. Each member contributed knowledge about a particular disability, which helped us develop a more comprehensive understanding of inclusive education."
+]
+},
+{
+"q": "What challenges did you face, and how did you overcome them?",
+"paras": [
+"One of the main challenges I faced was finding reliable academic sources that specifically addressed speech-to-text applications in university classrooms. Many studies discussed assistive technology in general, which made it difficult to identify information directly related to my research questions.",
+"I addressed this challenge by using more specific academic keywords, comparing different sources, and evaluating their relevance to my research objectives.",
+"Another challenge was organising the qualitative analysis and identifying meaningful relationships between different responses. Applying thematic analysis helped me categorise information into themes related to communication accessibility, transcription accuracy, and group participation."
+]
+},
+{
+"q": "What did you learn, and how will you apply it in the future?",
+"paras": [
+"This project improved my academic writing, critical thinking, research, and analytical skills. I learned how to evaluate academic sources, synthesise information, and connect theoretical knowledge with practical educational situations.",
+"As a future instructional technology specialist, I will consider communication accessibility when designing educational materials and digital learning environments. I will pay greater attention to captioning, written communication alternatives, and accessible multimedia resources.",
+"Overall, this project strengthened my awareness of the importance of designing educational experiences that allow students with different communication needs to participate confidently and independently."
+]
+}
+],
+"focus": "Hearing Impairment and Speech-to-Text Applications"
+},
+{
+"name": "Ammar Al Kaabi",
+"sections": [
+{
+"q": "How would you describe your experience working on this project?",
+"paras": [
+"Participating in this project was an interesting and meaningful learning experience. My research focused on students with physical impairments and the role of wheelchairs, adaptive technologies, and accessible university facilities in supporting their academic independence.",
+"Throughout the project, I became more aware of the relationship between technology and the physical learning environment. I previously considered accessibility mainly in terms of ramps and elevators. However, exploring this topic encouraged me to consider additional factors, including classroom furniture, computer workstations, transportation, pathways, and building entrances.",
+"Collaborating with my group members helped me recognise the importance of combining different areas of knowledge when investigating educational challenges. Sharing ideas and discussing our individual responsibilities also helped us maintain a consistent direction throughout the project."
+]
+},
+{
+"q": "What challenges did you face, and how did you overcome them?",
+"paras": [
+"One of the most challenging aspects of my research was connecting general academic literature about physical disabilities with specific educational situations within a university environment.",
+"I needed to distinguish between the benefits of mobility devices and the environmental barriers that may limit their effectiveness. To address this challenge, I organised my research into three main areas, including mobility and independence, environmental accessibility, and classroom and laboratory accommodations.",
+"Another challenge involved developing practical recommendations that addressed different physical requirements. Comparing the needs associated with manual wheelchairs, electric wheelchairs, and adaptive computer equipment helped me develop more focused recommendations."
+]
+},
+{
+"q": "What did you learn, and how will you apply it in the future?",
+"paras": [
+"This project taught me that accessibility should be considered throughout the entire educational experience. Students need to reach their classrooms, access learning equipment, participate in activities, and complete academic tasks independently.",
+"I also developed my ability to analyse information, organise research findings, evaluate academic sources, and communicate ideas in academic English.",
+"In my future career, I will consider accessibility when designing learning environments and selecting educational technologies. I will also apply the principles of Universal Design for Learning (UDL) to create flexible educational opportunities that accommodate diverse physical abilities.",
+"This experience increased my appreciation of the importance of educational equity and the responsibility of instructional technology specialists in removing barriers to learning."
+]
+}
+],
+"focus": "Physical Impairment, Wheelchairs and Campus Accessibility"
+},
+{
+"name": "Ahmed Al Yaqoubi",
+"sections": [
+{
+"q": "How would you describe your experience working on this project?",
+"paras": [
+"This project provided me with an opportunity to explore how students who are blind can access educational materials and participate in university learning activities through screen readers.",
+"My research focused on technologies such as NVDA, JAWS, VoiceOver, and refreshable Braille displays. Exploring these technologies helped me understand how students can navigate digital platforms, access academic databases, read electronic documents, and complete assignments independently.",
+"One of the most interesting aspects of this project was discovering how document design can influence educational accessibility. Elements such as headings, hyperlinks, alternative text, and document formatting can significantly affect the ability of screen readers to communicate information effectively.",
+"Working within a group also helped me appreciate the value of exchanging knowledge and supporting other members throughout the research process."
+]
+},
+{
+"q": "What challenges did you face, and how did you overcome them?",
+"paras": [
+"One of the difficulties I experienced was understanding the technical features of different screen readers and explaining their functions in clear academic language.",
+"I also found it challenging to distinguish between limitations associated with screen reader software and accessibility problems caused by poorly designed educational materials.",
+"To overcome these challenges, I reviewed different academic sources and organised my notes according to specific functions and accessibility barriers. This approach helped me understand the differences between scanned documents, searchable PDF files, inaccessible visual content, and properly structured digital resources.",
+"The thematic analysis also helped me identify recurring ideas and develop a clearer relationship between the research questions and the available information."
+]
+},
+{
+"q": "What did you learn, and how will you apply it in the future?",
+"paras": [
+"The most important lesson I gained from this project was that educational accessibility begins during the design process. A digital document may contain valuable academic information while remaining difficult to access for students who depend on screen readers.",
+"I developed a better understanding of accessible document design, alternative text, keyboard navigation, and inclusive digital learning environments.",
+"Additionally, the project improved my ability to conduct academic research, evaluate references, paraphrase information, and present ideas logically.",
+"As a future instructional technology specialist, I will apply these principles when creating presentations, educational websites, electronic documents, and online learning activities. I will also evaluate the accessibility of educational resources before making them available to learners."
+]
+}
+],
+"focus": "Blindness and Screen Readers"
+},
+{
+"name": "Ali Al Mamari",
+"sections": [
+{
+"q": "How would you describe your experience working on this project?",
+"paras": [
+"Working on this research project was a new and valuable experience for me, particularly because I am still at the beginning of my academic journey in Instructional and Learning Technology.",
+"My responsibility was to investigate how screen magnifiers and other visual assistive technologies support students with low vision. Through this project, I became familiar with several accessibility tools, including Windows Magnifier, ZoomText, handheld magnifiers, and electronic video magnifiers.",
+"I found it especially interesting to learn how adjustments to text size, brightness, contrast, and screen colours can influence reading comfort and academic performance.",
+"Working with more experienced group members gave me opportunities to learn from their research strategies, exchange ideas, and improve my understanding of academic project requirements. Their different perspectives also helped me become more confident in contributing to group discussions."
+]
+},
+{
+"q": "What challenges did you face, and how did you overcome them?",
+"paras": [
+"One of the main challenges I faced was understanding academic articles containing unfamiliar terminology related to low vision, visual fatigue, screen magnification, and reading performance.",
+"I also experienced some difficulties identifying the most relevant information and connecting it to my research questions.",
+"To overcome these difficulties, I divided the information into smaller sections, highlighted important concepts, and prepared organised notes for each academic source. I also compared different studies to understand the relationship between magnification, reading speed, and visual comfort.",
+"Another challenge was understanding how screen magnification could improve reading accessibility while creating difficulties related to scrolling and viewing complete documents. Exploring these different perspectives helped me develop a more balanced understanding of assistive technology."
+]
+},
+{
+"q": "What did you learn, and how will you apply it in the future?",
+"paras": [
+"This project helped me develop several important academic skills, including searching for reliable sources, summarising information, taking effective notes, referencing, and writing in academic English.",
+"I also learned that students with low vision may have different visual preferences and accessibility requirements. Some students may benefit from enlarged text, while others may require different contrast settings or alternative reading methods.",
+"In the future, I will consider these differences when designing educational resources. I will use readable fonts, appropriate colour contrast, organised layouts, and flexible digital materials.",
+"Overall, this project increased my confidence in academic research and encouraged me to continue developing my knowledge of educational technology and inclusive learning."
+]
+}
+],
+"focus": "Low Vision and Screen Magnification Technologies"
+}
+],
+"group": {
+"sections": [
+{
+"title": "Our Learning Experience",
+"paras": [
+"Working together on the Assistive Technology research project provided our group with a valuable opportunity to explore the relationship between educational technology, accessibility, and inclusive education at Sultan Qaboos University.",
+"Throughout the project, each member focused on a particular area of assistive technology, including speech-to-text applications, mobility devices, screen readers, and screen magnifiers. This distribution of responsibilities allowed us to investigate different accessibility requirements while contributing to a shared research objective.",
+"One of the most valuable aspects of this project was discovering how different technologies can support communication, mobility, academic independence, and educational participation. We also developed a greater understanding of the challenges that students with disabilities may encounter when accessing educational resources and participating in university activities."
+],
+"list": []
+},
+{
+"title": "Collaboration and Teamwork",
+"paras": [
+"Collaboration played an important role in developing our project. We divided responsibilities according to our individual research areas and combined our contributions into one shared educational website.",
+"Working as a team encouraged us to exchange ideas, respect different perspectives, provide feedback, and take responsibility for our individual contributions. Our different levels of academic experience also created opportunities for peer learning and mutual support.",
+"Developing our Google Sites website allowed us to apply our digital skills while organising academic information in a clear, structured, and visually engaging format. It also encouraged us to consider the importance of consistency, accessibility, navigation, and user experience when presenting educational content."
+],
+"list": []
+},
+{
+"title": "Challenges and Problem-Solving",
+"paras": [
+"Throughout the project, we encountered several challenges, including identifying relevant academic sources, developing focused research questions, organising qualitative information, and maintaining consistency across individual contributions.",
+"One particular challenge was connecting academic literature with the practical educational situations explored in our project. We addressed this challenge by identifying shared themes, comparing different perspectives, and organising information according to our research objectives.",
+"Applying Braun and Clarke’s thematic analysis framework helped us develop a more systematic understanding of qualitative data analysis. We practised identifying initial codes, grouping related information, developing themes, and supporting interpretations with relevant textual evidence.",
+"These experiences encouraged us to develop our critical thinking, problem-solving, communication, and organisational skills."
+],
+"list": []
+},
+{
+"title": "Skills and Knowledge Developed",
+"paras": [
+"Through this project, we developed several academic and professional skills, including:",
+"The project also supported the development of the four essential 21st-century skills: critical thinking, creativity, communication, and collaboration."
+],
+"list": [
+"Academic research and information literacy",
+"Critical reading and evaluation of academic sources",
+"Academic writing and synthesis",
+"APA 7th edition referencing",
+"Qualitative data analysis",
+"Teamwork and collaborative decision-making",
+"Time management and individual responsibility",
+"Digital communication and website development",
+"Creative thinking and problem-solving"
+]
+},
+{
+"title": "Future Application",
+"paras": [
+"As future instructional technology specialists, we recognise the importance of incorporating accessibility and inclusion into educational design from the earliest stages of development.",
+"This project encouraged us to reconsider how educational materials, digital platforms, classroom environments, and technological tools can be designed to accommodate different learning requirements.",
+"In our future academic and professional work, we aim to apply accessible design principles, provide flexible learning opportunities, evaluate educational technologies according to individual needs, and promote greater independence among learners.",
+"Overall, this project strengthened our understanding of the relationship between technology and educational equity. It also increased our awareness of our professional responsibility to contribute to inclusive learning environments where students with diverse abilities can access information, participate actively, and achieve their academic potential."
+],
+"list": []
+}
+]
+}
+};</script><script>/* Content supplied by the research team. Wording kept as provided; only spacing/punctuation fixed. */
+const ICONS={
+  comm:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+  vision:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  hearing:'<path d="M7 10a5 5 0 0110 0c0 3-3 3.5-3 6.5a2.5 2.5 0 01-5 0"/><path d="M4 10a8 8 0 0116 0"/><path d="M11 10a1.4 1.4 0 012.8 0"/>',
+  mobility:'<circle cx="10" cy="4.5" r="1.7"/><path d="M10 8v6h5l3 5"/><path d="M7.2 11.5A5 5 0 1012 20"/><path d="M10 11h4"/>',
+  brain:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',
+  inclusion:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.5 2.7-6 5.5-6s5.5 2.5 5.5 6M15 14.2c3 0 6 1.8 6 5.3"/>',
+  independence:'<path d="M12 21V5"/><path d="M5 12l7-7 7 7"/>',
+  learning:'<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>',
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5a3 3 0 010 6M18 14c2 .7 3 2.6 3 5"/>',
+  heart:'<path d="M12 20s-8-5-8-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 018 2.5C20 15 12 20 12 20z"/>',
+  flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/>',
+  tools:'<path d="M14.7 6.3a4 4 0 005 5L21 17l-4 4-5.7-1.3a4 4 0 00-5-5L3 7l4-4z" /><path d="M9 15l6-6"/>',
+  folder:'<path d="M3 6a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+  chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+  doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+  video:'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  play:'<circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor"/>',
+  download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  note:'<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h4"/>',
+  quest:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.3M12 17.5v.01"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  star:'<path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/>',
+  access:'<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5v5M12 13.5l-3.5 7M12 13.5l3.5 7"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+const icon=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]||''}</svg>`;
+
+const NAV=[
+ {id:'home',hash:'home',label:'Home',icon:'home',title:'Home'},
+ {id:'about',hash:'about-us',label:'About Us',icon:'users',title:'About Us'},
+ {id:'philosophy',hash:'teaching-philosophy',label:'Teaching Philosophy',icon:'heart',title:'Teaching Philosophy'},
+ {id:'research',hash:'about-the-research',label:'About the Research',icon:'flask',title:'About the Research'},
+ {id:'instruments',hash:'research-instruments',label:'Research Instruments',icon:'tools',title:'Research Instruments'},
+ {id:'resources',hash:'resources',label:'Resources',icon:'folder',title:'Resources'},
+ {id:'reflections',hash:'reflections',label:'Reflections',icon:'chat',title:'Reflections'}
+];
+
+const CATEGORIES=[
+ {id:'comm',icon:'comm',name:'Communication Aids',text:'Tools that support or replace speech, ranging from low-tech communication boards with pictures or symbols to high-tech Augmentative and Alternative Communication (AAC) devices and text-to-speech software.'},
+ {id:'vision',icon:'vision',name:'Vision & Sensory Supports',text:'Technologies designed for individuals with visual impairments, including screen readers (like JAWS or VoiceOver), refreshable braille displays, magnification software, and tactile guide systems.'},
+ {id:'hearing',icon:'hearing',name:'Hearing & Auditory Solutions',text:'Devices such as hearing aids, cochlear implants, frequency modulation (FM) systems, and real-time speech-to-text transcription apps.'},
+ {id:'mobility',icon:'mobility',name:'Mobility & Physical Access',text:'Equipment that assists with physical movement or interacting with physical spaces, including wheelchairs, prosthetics, adaptive switches, ergonomic keyboards, and specialized mounting systems.'},
+ {id:'cognitive',icon:'brain',name:'Cognitive & Learning Supports',text:'Digital tools that assist with organization, memory, and comprehension, such as graphic organizers, text-to-speech/speech-to-text tools, reminder apps, and virtual reality lab simulations that allow learners to practice concepts safely in immersive environments.'}
+];
+const BENEFITS=[
+ {icon:'inclusion',name:'Fosters Inclusion & Accessibility',text:'Ensures equitable access to physical and digital environments, classrooms, and workplaces.'},
+ {icon:'independence',name:'Promotes Independence',text:'Empowers individuals to perform daily tasks, study, and work with minimal reliance on direct assistance.'},
+ {icon:'learning',name:'Enhances Learning & Cognitive Engagement',text:'Adapts instructional materials to diverse learning styles and cognitive profiles, making educational content more approachable and digestible.'}
+];
+const VIDEO_URL='https://www.youtube.com/watch?v=omjVM1lwkII';
+
+const TEAM=[
+ {id:'ammar',name:'Ammar',av:'av1',init:'A',status:'Final-year student',perspective:'Motor/Physical Impairment Perspective',topic:'Wheelchairs & Campus Accessibility',
+  bio:['I am a student at Sultan Qaboos University, studying Instructional and Learning Technologies in the College of Education. I am interested in technology, education, and digital learning.','Throughout my studies, I have learned how technology can improve teaching and create better learning experiences. I enjoy learning new skills, exploring new technologies, and working on projects that combine education and technology.']},
+ {id:'ahmed',name:'Ahmed',av:'av2',init:'A',status:'Final-year student',perspective:'Visual Impairment Perspective',topic:'Blindness & Screen Readers',
+  bio:['My name is Ahmed, and I am an Instructional Technology student. I am interested in how technology can be used to improve learning and teaching. In my studies, I learn how to design educational materials, create online courses, and use digital tools to make learning more interesting and effective.','I also learn about instructional design, e-learning, educational software, and different teaching strategies. My goal is to develop my skills in using technology to support teachers and students. In the future, I hope to become an instructional technology specialist and help improve the quality of education through technology.']},
+ {id:'fahad',name:'Fahad',av:'av3',init:'F',status:'Final-year student (final semester)',perspective:'Hearing Impairment Perspective',topic:'Speech-to-Text Apps',
+  bio:['I am an Instructional Technology student in my final semester of the specialization. During my studies, I have learned how to use technology to improve teaching and learning.','I have gained experience in designing educational materials, creating online courses, and using digital tools to make learning more effective and interactive. I have also learned about instructional design and different teaching strategies. As I approach graduation, I hope to use the knowledge and skills I have gained to support teachers and students. My goal is to start my professional career in instructional technology and contribute to improving education through technology.']},
+ {id:'ali',name:'Ali',av:'av4',init:'A',status:'First-semester student',perspective:'Low Vision Perspective',topic:'Screen Magnifiers',
+  bio:['My name is Ali, and I am a first-year student in the Instructional Technology Department. This is my first semester in this specialization, and I am excited to learn new things about technology and education.','I am interested in learning how technology can help teachers teach better and make learning easier and more enjoyable for students. During my studies, I hope to learn how to use educational tools, design learning materials, and create online learning activities. My goal is to develop my knowledge and skills in instructional technology and use them in my future career to improve the learning experience for students.']}
+];
+
+const PHILOSOPHY=[
+ {id:'ammar',name:'Ammar',av:'av1',init:'A',focus:'Focus on Universal Design for Learning (UDL)',tag:'Universal Design for Learning',icon:'learning',title:'Technology as a Universal Enabler of Learning Opportunities',
+  text:'As an instructional technology specialist, my philosophy is grounded in the firm belief that education is a fundamental human right that must be accessible to all. I view technology not as an afterthought or a quick fix, but as essential architecture for designing inherently flexible and inclusive learning environments. Driven by insights from student and advisor experiences at Sultan Qaboos University (SQU), I strive to implement Universal Design for Learning (UDL) principles, ensuring learners with visual, auditory, or physical disabilities can engage and succeed with complete independence.'},
+ {id:'ahmed',name:'Ahmed',av:'av2',init:'A',focus:'Focus on Learner-Centered Empowerment',tag:'Learner-Centered Empowerment',icon:'heart',title:'Technology as a Bridge to Eliminate Barriers and Empower Learners',
+  text:"My teaching philosophy centers on placing the learner at the heart of the educational process, prioritizing equal opportunity and academic equity. I believe instructional technology serves as a bridge connecting a student's potential with the challenges of traditional learning spaces. Understanding the lived experiences of students with disabilities at Sultan Qaboos University fuels my commitment to meaningful tech integration, ensuring tools do not merely deliver content, but actively empower every student to participate, thrive, and reach their full academic potential."},
+ {id:'fahad',name:'Fahad',av:'av3',init:'F',focus:'Focus on Field Insights & Lived Experiences',tag:'Field Insights & Lived Experiences',icon:'search',title:'Cultivating Tech Solutions Rooted in Real Student Experiences',
+  text:'My vision for instructional technology begins with gaining a deep understanding of the lived experiences of students and academic advisors. I believe technology integration fails when treated as a superficial check-box; it must address genuine human needs to effectively break down learning barriers. Grounded in research at Sultan Qaboos University, my goal is to foster inclusive and adaptive learning environments where the diverse sensory and physical abilities of students inspire smarter, more effective, and genuinely accessible educational solutions.'},
+ {id:'ali',name:'Ali',av:'av4',init:'A',focus:'Focus on Educational Equity & Independence',tag:'Educational Equity & Independence',icon:'independence',title:'Technology as a Catalyst for Educational Equity and Autonomy',
+  text:'My philosophy rests on the principles of equity and equal access, viewing instructional technology as a primary engine for building an inclusive, barrier-free academic community. I believe technology should grant every learner the independence to succeed and thrive on their own terms. By exploring the academic journeys and institutional contexts at Sultan Qaboos University, I am dedicated to championing digital tools that enable students of all physical and sensory abilities to effortlessly access content, collaborate with peers, and achieve their full potential.'}
+];
+
+/* Sample figures follow the 8 interview transcripts supplied (2 per disability type). */
+const SAMPLE=[
+ {key:'blind',name:'Blindness',who:'Ahmed',icon:'vision',n:2},
+ {key:'low',name:'Low Vision',who:'Ali',icon:'vision',n:2},
+ {key:'hear',name:'Hearing Impairment',who:'Fahad',icon:'hearing',n:2},
+ {key:'motor',name:'Motor/Physical Impairment',who:'Ammar',icon:'mobility',n:2}
+];
+
+const MEMBERS_RQ=[
+ {id:'ahmed',name:'Ahmed',label:'Visual Impairment Perspective – Screen Readers',
+  rq:['How do screen readers help 2 totally blind SQU students in their studies?','What specific features of screen readers do totally blind students rely on most when navigating the university\'s digital learning platforms and research databases?','What are the primary technical or formatting barriers these students face when using screen readers for varied course materials (e.g., PDFs, presentations)?'],
+  iq:['What kind of technology or software do you use to help you read course materials and navigate your devices?','What is the most helpful feature of the technology you use for studying?','Can you share an experience where your technology struggled to access a university document or website? What did you do?','How could professors change the way they share materials to make them easier for your technology to process?']},
+ {id:'ali',name:'Ali',label:'Low Vision Perspective – Screen Magnifiers',
+  rq:['How effective are screen magnifiers for 2 low vision SQU students?','In what ways do screen magnifiers impact the reading speed, academic stamina, and visual fatigue of students with low vision during prolonged study sessions?','How do students with low vision manage the transition between reading physical classroom handouts and navigating digital texts using screen magnification tools?'],
+  iq:['What kind of tools or device settings do you use to help you see and read text on your screens or on paper?','How does using these visual tools impact your energy and focus during long study sessions?','Are there any university websites, platforms, or physical handouts that are difficult to view even with your tools?','What is the biggest challenge you face when switching between reading physical papers and looking at digital screens in class?']},
+ {id:'fahad',name:'Fahad',label:'Hearing Impairment Perspective – Speech-to-Text Apps',
+  rq:['How do speech-to-text apps help 2 deaf/hard-of-hearing SQU students communicate?','How accurate and reliable do these students find speech-to-text applications during live, fast-paced academic lectures compared to one-on-one interactions?','What communicative challenges remain for deaf/hard-of-hearing students during interactive group work, even when utilizing speech-to-text applications?'],
+  iq:['What kind of technology or apps do you use to help you follow lectures and communicate with others?','How well does your technology work in a noisy classroom or during a fast-paced lecture?','What is the biggest challenge you face when using technology to communicate during group projects or discussions?','How does this technology affect the way you participate and feel during class?']},
+ {id:'ammar',name:'Ammar',label:'Motor/Physical Impairment Perspective – Wheelchairs & Campus Accessibility',
+  rq:['How do wheelchairs, campus accessibility services, and adaptive technologies support 2 physically impaired SQU students in their daily university life?','What specific physical barriers do wheelchair users encounter when navigating primary campus routes, such as the pathways along Culture Street and Knowledge Street?','How effectively do current adaptive technologies in university labs and classrooms allow physically impaired students to work independently?'],
+  iq:['What kind of equipment or technology helps you move around campus and access your classes?','What physical accommodations or devices do you find most helpful when working inside the university classrooms and labs?','What are the most common physical barriers or obstacles you encounter on a normal university day?','What improvements could the university make to campus accessibility to better support your daily life and independence?']}
+];
+
+/* Google links (as supplied). dl = download URL pattern: 'file' = uploaded Drive file, 'gdoc' = native Google Doc */
+const gDoc=(id)=>({open:`https://docs.google.com/document/d/${id}/edit?usp=sharing`,dl:`https://docs.google.com/document/d/${id}/export?format=pdf`});
+const gFile=(open,id)=>({open,dl:`https://drive.google.com/uc?export=download&id=${id}`});
+const gDrive=(id)=>({open:`https://drive.google.com/file/d/${id}/view?usp=sharing`,dl:`https://drive.google.com/uc?export=download&id=${id}`});
+const DOCS={
+ data:{title:'Interview Data',kind:'doc',purpose:'The full record of the interview data collected for the study.',...gDoc('1IdQRxpTmb_lKxvu-DbSfnlZvJoawTUosAKWjSowESlc')},
+ analysis:{title:'Interview Analysis',kind:'doc',purpose:'The team\'s analysis of the interview data.',...gDoc('1UylMC25zl4zALA7TuJODE9OA0HovqZ-2ro4-CPNUBAY')},
+ v1:{title:'Interview Video – Excerpt 1',kind:'video',purpose:'Part of the recorded interviews.',...gDrive('1vYfgSn6FljyWjsjyvDTPje3zW0t2vLJS')},
+ v2:{title:'Interview Video – Excerpt 2',kind:'video',purpose:'Part of the recorded interviews.',...gDrive('1cja7z7vifiUvSmBQ1ycSe2nkMRM3WGib')},
+ reflection:{title:'Project Reflection',kind:'doc',purpose:'The team\'s project reflection document.',...gDoc('1Nn8sFOYKN7h_366OVAAgmoIn_TN6TXZ6lYbYADlelmA')}
+};
+const RESOURCES=[
+ {cat:'Perspective resources',icon:'vision',title:'Ahmed – Visual Impairment Perspective',sub:'Blindness',kind:'Document',...gFile('https://docs.google.com/document/d/1pgoumLGySb4fHZFz0RXdO6XTVFY85RIf/edit?usp=sharing&ouid=115091827345200540158&rtpof=true&sd=true','1pgoumLGySb4fHZFz0RXdO6XTVFY85RIf')},
+ {cat:'Perspective resources',icon:'mobility',title:'Ammar – Motor/Physical Impairment Perspective',sub:'Wheelchairs & Campus Accessibility',kind:'Document',...gFile('https://docs.google.com/document/d/1U4FWQxZJydZcaCIBS5KNBTBzkmf8VEdY/edit?usp=sharing&ouid=115091827345200540158&rtpof=true&sd=true','1U4FWQxZJydZcaCIBS5KNBTBzkmf8VEdY')},
+ {cat:'Perspective resources',icon:'vision',title:'Ali – Low Vision Perspective',sub:'Screen Magnifiers',kind:'Document',...gFile('https://docs.google.com/document/d/1_pahLyIDktWN89u2XB4E9bJi6a-Cppki/edit?usp=sharing&ouid=115091827345200540158&rtpof=true&sd=true','1_pahLyIDktWN89u2XB4E9bJi6a-Cppki')},
+ {cat:'Perspective resources',icon:'hearing',title:'Fahad – Hearing Impairment Perspective',sub:'Speech-to-Text Apps',kind:'Document',...gDoc('1JZL3W_x_ihCDtG88bK0R24YmfRRu5wSqEzLqHzH90Qs')},
+ {cat:'Study skills',icon:'note',title:'Annotation and NoteTaking',sub:'Shared file',kind:'File',...gDrive('1GWrJyhUhevJSaD--HLq9FBzhSPrZmP4t')}
+];
+</script>
+<script>/* Assistive Technology – LANC 2085. Rendering, routing, accessibility toolbar and feedback. */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITE_TITLE='Assistive Technology';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- illustrations (original SVG) ---------- */
+const sv=(n,x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</g>`;
+const HERO_SVG=`<svg viewBox="0 0 520 430" role="img" aria-label="Illustration of an arched doorway framing an open book, surrounded by icons for vision, hearing, mobility and communication support.">
+<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6efe3"/><stop offset="1" stop-color="#d8efee"/></linearGradient></defs>
+<path d="M70 420V200a190 190 0 01380 0v220z" fill="url(#hg)" stroke="#8ae8df" stroke-width="4"/>
+<path d="M112 420V205a148 148 0 01296 0v215z" fill="#fff" opacity=".85"/>
+<g fill="#0b7a7a" opacity=".85"><rect x="250" y="26" width="20" height="20" transform="rotate(45 260 36)"/><rect x="214" y="40" width="12" height="12" transform="rotate(45 220 46)" fill="#b8791f"/><rect x="294" y="40" width="12" height="12" transform="rotate(45 300 46)" fill="#b8791f"/></g>
+<path d="M260 292c-22-14-58-14-80 0v-86c22-12 58-12 80 0 22-12 58-12 80 0v86c-22-14-58-14-80 0z" fill="#14264b"/>
+<path d="M260 206v86" stroke="#8ae8df" stroke-width="3"/>
+<path d="M192 226h54M192 244h54M274 226h54M274 244h54" stroke="#cfe0ff" stroke-width="4" stroke-linecap="round"/>
+<g><circle cx="130" cy="150" r="34" fill="#14264b"/>${sv('vision',112,132,1.5,'#8ae8df')}
+<circle cx="392" cy="150" r="34" fill="#0b7a7a"/>${sv('hearing',374,132,1.5,'#fff')}
+<circle cx="118" cy="330" r="34" fill="#b8791f"/>${sv('mobility',100,312,1.5,'#fff')}
+<circle cx="404" cy="330" r="34" fill="#1f3d73"/>${sv('comm',386,312,1.5,'#8ae8df')}</g>
+<path d="M130 184v60M392 184v60M118 296v-38M404 296v-38" stroke="#14264b" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 6"/>
+</svg>`;
+const ILL_A=`<svg viewBox="0 0 560 380" role="img" aria-label="Illustration of a laptop with sound waves coming from it and a row of braille cells beneath it, representing a screen reader and a refreshable braille display.">
+<rect width="560" height="380" rx="24" fill="#d8efee"/>
+<rect x="150" y="60" width="260" height="170" rx="14" fill="#14264b"/><rect x="164" y="74" width="232" height="142" rx="6" fill="#1f3d73"/>
+<path d="M180 100h120M180 120h160M180 140h100M180 160h140" stroke="#8ae8df" stroke-width="7" stroke-linecap="round"/>
+<path d="M120 230h320l30 30H90z" fill="#0b7a7a"/>
+<g fill="none" stroke="#b8791f" stroke-width="5" stroke-linecap="round"><path d="M440 110a40 40 0 010 60"/><path d="M458 90a68 68 0 010 100"/><path d="M476 70a96 96 0 010 140"/></g>
+<g fill="#14264b">${[0,1,2,3,4].map(i=>{const x=150+i*58;return `<rect x="${x-14}" y="285" width="46" height="62" rx="10" fill="#fff"/>`+[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]].map(([a,b],j)=>`<circle cx="${x+a*16}" cy="${302+b*18}" r="5" fill="${(i+j)%3===0||j===1&&i%2?'#14264b':'#cfd9ea'}"/>`).join('')}).join('')}</g>
+</svg>`;
+const ILL_B=`<svg viewBox="0 0 560 380" role="img" aria-label="Illustration of an inclusive classroom entrance with a ramp, a wide arched doorway and a live-captions speech bubble.">
+<rect width="560" height="380" rx="24" fill="#f6efe3"/>
+<path d="M300 340V150a90 90 0 01180 0v190z" fill="#14264b"/><path d="M322 340V152a68 68 0 01136 0v188z" fill="#fff"/>
+<path d="M60 340h260v-34L150 340z" fill="#0b7a7a"/><path d="M40 340h460" stroke="#b8791f" stroke-width="8" stroke-linecap="round"/>
+${sv('mobility',178,238,3,'#14264b')}
+<rect x="58" y="58" width="230" height="96" rx="20" fill="#14264b"/><path d="M100 154l-6 30 36-30z" fill="#14264b"/>
+<path d="M82 88h150M82 108h180M82 128h110" stroke="#8ae8df" stroke-width="8" stroke-linecap="round"/>
+<g fill="#b8791f"><circle cx="360" cy="68" r="8"/><circle cx="392" cy="68" r="8"/><circle cx="424" cy="68" r="8"/></g>
+</svg>`;
+const DECO=n=>`<svg class="deco" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" stroke-opacity=".25"/>${ICONS[n]}</svg>`;
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
+
+/* ---------- helpers ---------- */
+const head=(eyebrow,title,sub,ic)=>`<header class="page-head reveal in"><div><span class="eyebrow" style="color:var(--teal2)">${esc(eyebrow)}</span><h1 tabindex="-1">${esc(title)}</h1><p>${sub}</p></div>${DECO(ic)}</header>`;
+const docBtns=(d,opts={})=>`<a class="btn sm primary" href="${esc(d.open)}" target="_blank" rel="noopener">${icon(d.kind==='video'?'play':'ext')} ${d.kind==='video'?'Watch Video':'View Document'}<span class="sr-only"> (opens in a new tab)</span></a><a class="btn sm" href="${esc(d.dl)}" target="_blank" rel="noopener">${icon('download')} Download<span class="sr-only"> ${esc(d.title)}</span></a>`;
+const tabsHTML=(id,items,renderPanel,label)=>`<div class="tabs" data-tabs="${id}"><div class="tablist" role="tablist" aria-label="${esc(label)}">${items.map((it,i)=>`<button class="chip" role="tab" id="${id}-t-${it.id}" aria-controls="${id}-p-${it.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${it.chip}</button>`).join('')}</div>${items.map((it,i)=>`<div class="tabpanel" role="tabpanel" id="${id}-p-${it.id}" aria-labelledby="${id}-t-${it.id}" ${i?'hidden':''}>${renderPanel(it)}</div>`).join('')}</div>`;
+
+/* ---------- pages ---------- */
+function pageHome(){
+ return `
+<section class="hero" aria-labelledby="hero-title">
+ <div><span class="eyebrow">Sultan Qaboos University · LANC 2085</span>
+ <h1 id="hero-title" tabindex="-1">Assistive Technology</h1>
+ <p>A LANC 2085 Project Exploring Assistive Technology in Education</p>
+ <p style="font-size:1rem">How assistive tools bridge the gap between a person's abilities and their environment, enabling greater independence, inclusivity, and participation.</p>
+ <div class="btn-row"><a class="btn light fill" href="#about-the-research">${icon('flask')} Explore the Research</a><a class="btn light" href="#research-instruments">${icon('tools')} Research Instruments</a><a class="btn light" href="#about-us">${icon('users')} Meet the Team</a></div></div>
+ <div>${HERO_SVG}</div>
+</section>
+<div class="wrap">
+ <section class="section reveal" aria-labelledby="intro-h"><h2 id="intro-h">Introduction</h2>
+  <div class="grid g2" style="align-items:stretch">
+   <div class="card"><div class="icon-bubble">${icon('access')}</div><h3>What is assistive technology?</h3>
+    <p>Assistive technology (AT) refers to any item, piece of equipment, software program, or product system that is used to increase, maintain, or improve the functional capabilities of individuals with disabilities or special needs.</p></div>
+   <div class="card" style="background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0"><div class="icon-bubble" style="background:rgba(255,255,255,.14);color:#8ae8df">${icon('independence')}</div><h3 style="color:#fff">Bridging the gap</h3>
+    <p style="color:#dbe6f8">Rather than focusing on curing or fixing an impairment, assistive technology bridges the gap between a person's abilities and their environment, enabling greater independence, inclusivity, and participation in education, employment, and daily life.</p></div>
+  </div></section>
+
+ <section class="section reveal" aria-labelledby="cat-h"><h2 id="cat-h">Core Categories of Assistive Technology</h2>
+  <p class="lead">Assistive technologies span a wide spectrum, ranging from low-tech manual tools to advanced digital software and hardware. Select a category to read more.</p>
+  ${tabsHTML('cat',CATEGORIES.map(c=>({id:c.id,chip:`${icon('' +c.icon,'')}${esc(c.name)}`,...c})),c=>`<div class="card" style="display:flex;gap:20px;align-items:flex-start"><div class="icon-bubble" style="flex:none;margin:0">${icon(c.icon)}</div><div><h3>${esc(c.name)}</h3><p style="margin:0">${esc(c.text)}</p></div></div>`,'Categories of assistive technology')}
+ </section>
+
+ <section class="section reveal" aria-labelledby="ph-h"><h2 id="ph-h">Assistive Technology in Action</h2>
+  <div class="grid g2">
+   <figure class="card" style="margin:0;padding:14px">${ILL_A}<figcaption class="cap" style="padding:10px 6px 2px">A screen reader and a refreshable braille display give access to digital text.</figcaption></figure>
+   <figure class="card" style="margin:0;padding:14px">${ILL_B}<figcaption class="cap" style="padding:10px 6px 2px">Accessible entrances and live captions support participation in the classroom.</figcaption></figure>
+  </div></section>
+
+ <section class="section reveal" aria-labelledby="ben-h"><h2 id="ben-h">Key Benefits and Impact</h2>
+  <div class="grid g3">${BENEFITS.map(b=>`<article class="card hover"><div class="icon-bubble">${icon(b.icon)}</div><h3>${esc(b.name)}</h3><p style="margin:0">${esc(b.text)}</p></article>`).join('')}</div></section>
+
+ <section class="section reveal" aria-labelledby="vid-h"><h2 id="vid-h">Watch</h2>
+  <a class="card hover" href="${VIDEO_URL}" target="_blank" rel="noopener" style="display:flex;gap:22px;align-items:center;text-decoration:none;color:inherit;flex-wrap:wrap">
+   <span style="width:150px;height:96px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--teal));display:grid;place-items:center;color:#fff;flex:none"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${ICONS.play}</svg></span>
+   <span><strong style="font-family:Fraunces,Georgia,serif;font-size:1.2rem;color:var(--navy)">Watch the introductory video</strong><br><span class="cap">Opens on YouTube in a new tab.</span><span class="sr-only"> (opens in a new tab)</span></span></a></section>
+
+ <section class="section reveal" aria-labelledby="exp-h"><h2 id="exp-h">Continue Exploring</h2>
+  <div class="grid g4">
+   ${[['about-the-research','flask','About the Research','Purpose, participants and perspectives.'],['research-instruments','tools','Research Instruments','Questions, transcripts and documents.'],['resources','folder','Resources','Documents from each team member.'],['reflections','chat','Reflections','What each of us learned.']].map(x=>`<a class="card hover" href="#${x[0]}" style="text-decoration:none;color:inherit"><div class="icon-bubble">${icon(x[1])}</div><h3>${x[2]}</h3><p class="cap" style="margin:0">${x[3]}</p></a>`).join('')}
+  </div></section>
+</div>
+<section class="feedback reveal" id="feedback" aria-labelledby="fb-h">
+ <h2 id="fb-h">Share Your Feedback</h2>
+ <p class="lead">Your feedback matters to us. Please share your thoughts about our research website and suggest how we can improve.</p>
+ <form id="fb-form" novalidate style="max-width:640px;margin-top:22px">
+  <div class="field"><label for="fb-name">Your name (optional)</label><input type="text" id="fb-name" autocomplete="name" maxlength="80"></div>
+  <fieldset class="field" style="border:0;padding:0;margin:0 0 18px"><legend>Overall website rating</legend>
+   <div class="stars" id="fb-stars">${[1,2,3,4,5].map(n=>`<input type="radio" name="fb-rating" id="fb-r${n}" value="${n}"><label for="fb-r${n}" title="${n} star${n>1?'s':''}"><span class="sr-only">${n} star${n>1?'s':''}</span>${STAR}</label>`).join('')}</div>
+   <div class="err" id="fb-rate-err" hidden>Please choose a star rating.</div></fieldset>
+  <div class="field"><label for="fb-text">Your feedback and comments</label><textarea id="fb-text" maxlength="2000"></textarea></div>
+  <button class="btn primary" type="submit">${icon('chat')} Submit Feedback</button>
+  <div id="fb-msg" role="status" aria-live="polite"></div>
+ </form>
+</section>`;
+}
+
+function pageAbout(){
+ return head('The team','About Us','Instructional and Learning Technology students from the College of Education at Sultan Qaboos University.','users')+`
+<div class="wrap">
+ <section class="section reveal"><div class="card"><p class="lead" style="margin:0">We are a group of students from the Instructional and Learning Technology department, bringing together senior-year perspectives and early-stage academic inquiry. Our team consists of Fahad and Ahmed in their final year, Ammar also in his final year, and Ali joining us from his first semester. United by a passion for inclusive education, our collaborative project explores how assistive technology empowers individuals with diverse abilities, evaluating both the profound benefits these tools offer and the real-world challenges users face.</p></div></section>
+ <section class="section reveal" aria-labelledby="ci-h"><h2 id="ci-h">University and Course</h2>
+  <div class="grid g4">${[['University','Sultan Qaboos University','home'],['College','College of Education','learning'],['Department','Instructional and Learning Technology','laptop'],['Course','LANC 2085','doc']].map(x=>`<div class="card"><div class="icon-bubble">${icon(x[2]==='laptop'?'tools':x[2])}</div><p class="cap" style="margin:0">${x[0]}</p><strong style="color:var(--navy)">${x[1]}</strong></div>`).join('')}</div></section>
+ <section class="section reveal" aria-labelledby="gm-h"><h2 id="gm-h">Group Members &amp; Research Focus</h2>
+  <div class="grid g2">${TEAM.map(m=>`<article class="card hover"><div class="person"><div class="avatar ${m.av}" aria-hidden="true">${m.init}</div><div><h3>${m.name}</h3><p class="meta">${m.status}</p><span class="badge">${esc(m.perspective)}</span></div></div>
+   <p class="cap" style="margin-bottom:10px"><strong>Research focus:</strong> ${esc(m.topic)}</p>
+   <p>${esc(m.bio[0])}</p>
+   <details><summary>Read more about ${m.name}</summary><div class="body">${m.bio.slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}</div></details></article>`).join('')}</div></section>
+ <section class="section reveal" aria-labelledby="tc-h"><h2 id="tc-h">Team Contributions</h2>
+  <div class="grid g4">${TEAM.map(m=>`<div class="card"><span class="badge">${m.name}</span><h4 style="margin-top:10px">${esc(m.perspective)}</h4><p class="cap" style="margin:0">${esc(m.topic)}</p></div>`).join('')}</div></section>
+</div>`;
+}
+
+function pagePhilosophy(){
+ return head('Our educational beliefs','Teaching Philosophy','Four voices, one shared belief: education must be accessible to all learners.','heart')+`
+<div class="wrap">
+ <section class="section reveal"><p class="lead">Select a team member to read their philosophy.</p>
+  <div class="tabs" data-tabs="ph">
+   <div class="tablist grid g4" role="tablist" aria-label="Teaching philosophies" style="display:grid;gap:16px">${PHILOSOPHY.map((p,i)=>`<button class="card hover" role="tab" id="ph-t-${p.id}" aria-controls="ph-p-${p.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" style="text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px solid ${i===0?'var(--teal)':'var(--line)'}"><div class="icon-bubble">${icon(p.icon)}</div><strong style="color:var(--navy)">${p.name}</strong><br><span class="cap">${esc(p.tag)}</span></button>`).join('')}</div>
+   ${PHILOSOPHY.map((p,i)=>`<div class="tabpanel" role="tabpanel" id="ph-p-${p.id}" aria-labelledby="ph-t-${p.id}" ${i?'hidden':''}><article class="card" style="padding:34px"><div class="person"><div class="avatar ${p.av}" aria-hidden="true">${p.init}</div><div><h2 style="margin:0">${p.name}'s Teaching Philosophy</h2><span class="badge">${esc(p.focus)}</span></div></div><blockquote class="pill-quote">“${esc(p.title)}”</blockquote><p style="font-size:1.08rem;margin:0">${esc(p.text)}</p></article></div>`).join('')}
+  </div></section>
+ <section class="section reveal" aria-labelledby="kp-h"><h2 id="kp-h">Key Educational Principles</h2>
+  <div class="chip-row">${PHILOSOPHY.map(p=>`<span class="chip" style="cursor:default">${icon(p.icon)}${esc(p.tag)}</span>`).join('')}</div></section>
+</div>`;
+}
+
+function pageResearch(){
+ const sections=[['purpose','Focus and Purpose'],['sample','Population and Sample'],['team','Research Perspectives'],['instr','Research Instruments']];
+ return head('The study','About the Research','How assistive technology helps students with different disabilities at Sultan Qaboos University, and the challenges they face.','flask')+`
+<div class="wrap" style="padding-top:0">
+ <nav class="toc" aria-label="On this page"><div class="chip-row">${sections.map(s=>`<button class="chip" data-scroll="rs-${s[0]}">${s[1]}</button>`).join('')}</div></nav>
+ <section class="section reveal" id="rs-purpose" aria-labelledby="rp-h"><h2 id="rp-h">Focus and Purpose</h2>
+  <p class="lead">Our research explores how assistive technology helps people with different disabilities. The core purposes of this study are to find out how helpful these technologies are and to identify the challenges users face when utilizing them.</p>
+  <div class="grid g2"><div class="card"><div class="icon-bubble">${icon('target')}</div><h3>How helpful are these technologies?</h3></div><div class="card"><div class="icon-bubble">${icon('quest')}</div><h3>What challenges do users face?</h3></div></div></section>
+ <section class="section reveal" id="rs-sample" aria-labelledby="sm-h"><h2 id="sm-h">Population and Sample</h2>
+  <p class="lead">The study focuses on students with disabilities at Sultan Qaboos University (SQU) alongside their special education advisors.</p>
+  <div class="grid g2" style="margin-bottom:20px"><div class="card" style="text-align:center"><div class="bignum">8</div><strong>SQU Students with Disabilities</strong><p class="cap" style="margin:6px 0 0">Divided evenly: 2 students for each type of disability.</p></div>
+   <div class="card" style="text-align:center"><div class="bignum" style="color:var(--accent)">4</div><strong>Special Education Advisors</strong><p class="cap" style="margin:6px 0 0">Providing professional insights alongside student experiences.</p></div></div>
+  <div class="infog" role="list" aria-label="Students per disability type">${SAMPLE.map(s=>`<div class="ig" role="listitem" tabindex="0" aria-label="${s.name}: ${s.n} students, handled by ${s.who}"><div class="icon-bubble" style="margin:0 auto 8px">${icon(s.icon)}</div><strong style="color:var(--navy)">${s.name}</strong><div class="dots" aria-hidden="true">${'<span class="dot"></span>'.repeat(s.n)}</div><span class="cap">${s.n} students · ${s.who}</span></div>`).join('')}</div></section>
+ <section class="section reveal" id="rs-team" aria-labelledby="rt-h"><h2 id="rt-h">Research Perspectives &amp; Team Focus</h2>
+  <div class="grid g2">${[['Visual Impairment Perspective','Ahmed','vision'],['Low Vision Perspective','Ali','vision'],['Hearing Impairment Perspective','Fahad','hearing'],['Motor/Physical Impairment Perspective','Ammar','mobility']].map(x=>`<div class="card hover" style="display:flex;gap:16px;align-items:center"><div class="icon-bubble" style="margin:0;flex:none">${icon(x[2])}</div><div><strong style="color:var(--navy)">${x[0]}</strong><p class="cap" style="margin:0">Handled by ${x[1]}</p></div></div>`).join('')}</div></section>
+ <section class="section reveal" id="rs-instr" aria-labelledby="ri-h"><h2 id="ri-h">Research Instruments</h2>
+  <div class="grid g2"><div class="card"><h3>Interview Structure</h3><p style="margin:0">Qualitative interviews conducted with the 8 SQU students with disabilities (2 students per disability type) to gather in-depth personal experiences.</p></div>
+   <div class="card"><h3>Interview Protocol</h3><p style="margin:0">A set of open-ended questions focusing specifically on technology usage, campus services, and daily academic challenges.</p></div></div>
+  <div class="btn-row"><a class="btn primary" href="#research-instruments">${icon('tools')} See the full instruments</a><a class="btn" href="${esc(DOCS.analysis.open)}" target="_blank" rel="noopener">${icon('doc')} Interview analysis<span class="sr-only"> (opens in a new tab)</span></a></div></section>
+</div>`;
+}
+
+function pageInstruments(){
+ const parts=window.__interviews||[];
+ const chips=[{id:'all',n:'All'},...parts.map(p=>({id:'p'+p.part,n:p.title.replace('Visual Impairment – ','')}))];
+ return head('Data collection','Research Instruments','The research questions, interview questions, interview transcripts and supporting documents used in the study.','tools')+`
+<div class="wrap">
+ <section class="section reveal" aria-labelledby="rq-h"><h2 id="rq-h">Research Questions</h2>
+  <div class="card"><span class="badge">Instrument 1</span><h3 style="margin-top:10px">Research questions by perspective</h3><p class="cap">Purpose: guide what each team member investigates.</p>
+  ${tabsHTML('rq',MEMBERS_RQ.map(m=>({...m,chip:m.name})),m=>`<p class="cap" style="margin-bottom:8px"><strong>${esc(m.label)}</strong></p><ol class="q-list">${m.rq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`,'Research questions by team member')}</div></section>
+ <section class="section reveal" aria-labelledby="iq-h"><h2 id="iq-h">Interview Questions</h2>
+  <div class="card"><span class="badge">Instrument 2</span><h3 style="margin-top:10px">Interview protocol</h3><p class="cap">Purpose: open-ended questions on technology use, campus services and daily academic challenges.</p>
+  ${tabsHTML('iq',MEMBERS_RQ.map(m=>({...m,chip:m.name})),m=>`<p class="cap" style="margin-bottom:8px"><strong>${esc(m.label)}</strong></p><ol class="q-list">${m.iq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`,'Interview questions by team member')}</div></section>
+ <section class="section reveal" aria-labelledby="tr-h"><h2 id="tr-h">Interview Transcripts</h2>
+  <p class="lead">Eight interviews with SQU students, grouped by disability. Open a student to read their answers.</p>
+  <div class="chip-row" role="group" aria-label="Filter transcripts by disability">${chips.map((c,i)=>`<button class="chip" data-tfilter="${c.id}" aria-pressed="${i===0}">${esc(c.n)}</button>`).join('')}</div>
+  <div id="tr-list">${parts.map(p=>`<div data-part="p${p.part}"><h3 style="margin:18px 0 10px">Part ${p.part}: ${esc(p.title)}</h3>${p.interviews.map(iv=>`<details><summary>Interview ${iv.n} – ${esc(iv.student)} · ${esc(iv.disability)}</summary><div class="body"><div class="facts"><span><strong>University:</strong> ${esc(iv.university)}</span><span><strong>Academic year:</strong> ${esc(iv.year)}</span><span><strong>Assistive technology:</strong> ${esc(iv.tech)}</span></div>${iv.qa.map((x,i)=>`<div class="qa"><div class="q">Q${i+1}. ${esc(x.q)}</div><p class="a">${esc(x.a)}</p></div>`).join('')}</div></details>`).join('')}</div>`).join('')||'<p class="cap">Loading transcripts…</p>'}</div></section>
+ <section class="section reveal" aria-labelledby="dc-h"><h2 id="dc-h">Documents and Recordings</h2>
+  <div class="grid g2">${['data','analysis','v1','v2'].map(k=>{const d=DOCS[k];return `<article class="card res-card"><div class="icon-bubble">${icon(d.kind==='video'?'video':'doc')}</div><h3>${esc(d.title)}</h3><p class="cap" style="margin:0">Purpose: ${esc(d.purpose)}</p><div class="actions">${docBtns(d)}</div></article>`}).join('')}</div></section>
+</div>`;
+}
+
+function pageResources(){
+ const cats=[...new Set(RESOURCES.map(r=>r.cat))];
+ return head('Library','Resources','Documents prepared by each team member, plus a study-skills file.','folder')+`
+<div class="wrap">
+ <div class="res-tools"><label class="search"><span class="sr-only">Search resources</span>${icon('search')}<input id="res-q" type="search" placeholder="Search resources…" style="border:0"></label></div>
+ <div class="chip-row" role="group" aria-label="Filter resources by category"><button class="chip" data-rcat="all" aria-pressed="true">All (${RESOURCES.length})</button>${cats.map(c=>`<button class="chip" data-rcat="${esc(c)}" aria-pressed="false">${esc(c)} (${RESOURCES.filter(r=>r.cat===c).length})</button>`).join('')}</div>
+ <div class="grid g3" id="res-grid">${RESOURCES.map(r=>`<article class="card hover res-card" data-cat="${esc(r.cat)}" data-text="${esc((r.title+' '+r.sub+' '+r.cat).toLowerCase())}"><div class="icon-bubble">${icon(r.icon)}</div><span class="badge" style="align-self:flex-start">${esc(r.cat)}</span><h3 style="margin-top:6px">${esc(r.title)}</h3><p class="cap" style="margin:0">${esc(r.sub)} · ${esc(r.kind)}</p><div class="actions"><a class="btn sm primary" href="${esc(r.open)}" target="_blank" rel="noopener">${icon('ext')} View<span class="sr-only"> ${esc(r.title)} (opens in a new tab)</span></a><a class="btn sm" href="${esc(r.dl)}" target="_blank" rel="noopener">${icon('download')} Download<span class="sr-only"> ${esc(r.title)}</span></a></div></article>`).join('')}</div>
+ <p id="res-empty" class="msg warn" hidden>No resources match your search.</p>
+</div>`;
+}
+
+function pageReflections(){
+ const R=window.__reflections; if(!R) return head('Looking back','Reflections','Loading…','chat');
+ const labels=['Experience','Challenges','Learning & future'];
+ const ids=['ammar','ahmed','fahad','ali'];
+ const av={ammar:'av1',ahmed:'av2',fahad:'av3',ali:'av4'};
+ const people=ids.map(id=>R.people.find(p=>p.name.toLowerCase().startsWith(id)));
+ return head('Looking back','Reflections','Personal reflections from each team member, and our reflection as a group.','chat')+`
+<div class="wrap">
+ <section class="section reveal" aria-labelledby="ir-h"><h2 id="ir-h">Individual Reflections</h2>
+  <div class="tabs" data-tabs="ref">
+   <div class="tablist" role="tablist" aria-label="Team members">${people.map((p,i)=>`<button class="chip" role="tab" id="ref-t-${ids[i]}" aria-controls="ref-p-${ids[i]}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(p.name.split(' ')[0])}</button>`).join('')}</div>
+   ${people.map((p,i)=>`<div class="tabpanel" role="tabpanel" id="ref-p-${ids[i]}" aria-labelledby="ref-t-${ids[i]}" ${i?'hidden':''}><article class="card" style="padding:30px"><div class="person"><div class="avatar ${av[ids[i]]}" aria-hidden="true">${esc(p.name[0])}</div><div><h3>${esc(p.name)}</h3><span class="badge">Research focus: ${esc(p.focus)}</span></div></div>
+    ${tabsHTML('rq'+ids[i],p.sections.map((s,j)=>({id:'s'+j,chip:labels[j],s})),it=>`<h4>${esc(it.s.q)}</h4>${it.s.paras.map(t=>`<p>${esc(t)}</p>`).join('')}`,'Reflection questions for '+p.name)}</article></div>`).join('')}
+  </div></section>
+ <section class="section reveal" aria-labelledby="gr-h"><h2 id="gr-h">Group Reflection</h2>
+  ${R.group.sections.map((s,i)=>{const chips=s.list.length?`<div class="chip-row">${s.list.map(x=>`<span class="chip" style="cursor:default">${esc(x)}</span>`).join('')}</div>`:'';const ps=s.paras.map(t=>`<p>${esc(t)}</p>`);return `<details ${i===0?'open':''}><summary>${esc(s.title)}</summary><div class="body">${ps[0]}${chips}${ps.slice(1).join('')}</div></details>`}).join('')}</section>
+ <section class="section reveal" aria-labelledby="pr-h"><h2 id="pr-h">Project Reflection</h2>
+  <article class="card res-card"><div class="icon-bubble">${icon('doc')}</div><h3>${esc(DOCS.reflection.title)}</h3><p class="cap" style="margin:0">Purpose: ${esc(DOCS.reflection.purpose)}</p><div class="actions">${docBtns(DOCS.reflection)}</div></article></section>
+</div>`;
+}
+
+/* ---------- shell ---------- */
+const PAGES={home:pageHome,about:pageAbout,philosophy:pagePhilosophy,research:pageResearch,instruments:pageInstruments,resources:pageResources,reflections:pageReflections};
+function buildNav(){
+ $('#nav').innerHTML=NAV.map(n=>`<a href="#${n.hash}" data-id="${n.id}">${icon(n.icon)}<span>${n.label}</span></a>`).join('');
+}
+function renderAll(){
+ NAV.forEach(n=>{$('#page-'+n.id).innerHTML=PAGES[n.id]()});
+ initReveal(); initResources(); initTranscriptFilter(); initFeedback();
+}
+let first=true;
+function route(){
+ const h=location.hash.slice(1); const n=NAV.find(x=>x.hash===h)||NAV[0];
+ $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+n.id));
+ $$('#nav a').forEach(a=>{if(a.dataset.id===n.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=(n.id==='home'?SITE_TITLE:n.title+' · '+SITE_TITLE);
+ closeNav(); window.scrollTo(0,0);
+ const h1=$('#page-'+n.id+' h1'); if(h1&&!first)h1.focus({preventScroll:true}); first=false;
+ $$('#page-'+n.id+' .reveal').forEach(el=>revealObs&&revealObs.observe(el));
+}
+function openNav(){$('#sidebar').classList.add('open');$('#scrim').hidden=false;$('#menu-btn').setAttribute('aria-expanded','true')}
+function closeNav(){$('#sidebar').classList.remove('open');$('#scrim').hidden=true;$('#menu-btn').setAttribute('aria-expanded','false')}
+let revealObs;
+function initReveal(){
+ if(!('IntersectionObserver' in window)){$$('.reveal').forEach(e=>e.classList.add('in'));return}
+ revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}}),{threshold:.08});
+}
+
+/* tabs (delegated) */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[role=tab]'); if(t){selectTab(t);return}
+ const sc=e.target.closest('[data-scroll]'); if(sc){const el=document.getElementById(sc.dataset.scroll); el&&el.scrollIntoView({behavior:'smooth',block:'start'})}
+ if(e.target.closest('[data-open-feedback]')){e.preventDefault();goFeedback()}
+});
+document.addEventListener('keydown',e=>{
+ const t=e.target.closest('[role=tab]'); if(!t)return;
+ const tabs=$$('[role=tab]',t.closest('[role=tablist]')); let i=tabs.indexOf(t);
+ if(e.key==='ArrowRight'||e.key==='ArrowDown')i=(i+1)%tabs.length; else if(e.key==='ArrowLeft'||e.key==='ArrowUp')i=(i-1+tabs.length)%tabs.length; else if(e.key==='Home')i=0; else if(e.key==='End')i=tabs.length-1; else return;
+ e.preventDefault(); tabs[i].focus(); selectTab(tabs[i]);
+});
+function selectTab(t){
+ const list=t.closest('[role=tablist]'), root=list.parentElement;
+ $$('[role=tab]',list).forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1; if(b.classList.contains('card'))b.style.borderColor=on?'var(--teal)':'var(--line)'});
+ $$(':scope > [role=tabpanel]',root).forEach(p=>p.hidden=p.id!==t.getAttribute('aria-controls'));
+}
+
+/* transcripts + resources */
+function initTranscriptFilter(){
+ $$('[data-tfilter]').forEach(b=>b.addEventListener('click',()=>{
+  $$('[data-tfilter]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('#tr-list [data-part]').forEach(p=>p.hidden=!(b.dataset.tfilter==='all'||p.dataset.part===b.dataset.tfilter));
+ }));
+}
+function initResources(){
+ let cat='all'; const q=$('#res-q'); if(!q)return;
+ const apply=()=>{const t=q.value.trim().toLowerCase();let n=0;
+  $$('#res-grid .card').forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.dataset.text.includes(t));c.hidden=!ok;if(ok)n++});
+  $('#res-empty').hidden=n>0};
+ q.addEventListener('input',apply);
+ $$('[data-rcat]').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.rcat;$$('[data-rcat]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+}
+
+/* ---------- accessibility toolbar ---------- */
+const SIZES=[90,100,112,125,140,160];
+const prefs={size:1,theme:null,contrast:'normal',motion:'normal'};
+function loadPrefs(){try{Object.assign(prefs,JSON.parse(store.get('at-prefs')||'{}'))}catch(e){}
+ if(!prefs.theme)prefs.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+function applyPrefs(){
+ const r=document.documentElement;
+ r.style.setProperty('--fs',SIZES[prefs.size]+'%'); r.dataset.theme=prefs.theme; r.dataset.contrast=prefs.contrast; r.dataset.motion=prefs.motion;
+ $('#a11y-size').textContent=SIZES[prefs.size]+'%';
+ $('#a11y-contrast').setAttribute('aria-pressed',prefs.contrast==='high');$('#a11y-contrast').textContent=prefs.contrast==='high'?'On':'Off';
+ $('#a11y-theme').setAttribute('aria-pressed',prefs.theme==='dark'); $('#a11y-theme').textContent=prefs.theme==='dark'?'Dark':'Light';
+ $('#a11y-motion').setAttribute('aria-pressed',prefs.motion==='reduced');$('#a11y-motion').textContent=prefs.motion==='reduced'?'On':'Off';
+ store.set('at-prefs',JSON.stringify(prefs));
+}
+function initToolbar(){
+ loadPrefs();
+ const panel=$('#a11y-panel'), tg=$('#a11y-toggle');
+ tg.addEventListener('click',()=>{panel.hidden=!panel.hidden;tg.setAttribute('aria-expanded',!panel.hidden); if(!panel.hidden)$('#a11y-dec').focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;tg.setAttribute('aria-expanded','false');tg.focus()}});
+ $('#a11y-dec').onclick=()=>{prefs.size=Math.max(0,prefs.size-1);applyPrefs()};
+ $('#a11y-inc').onclick=()=>{prefs.size=Math.min(SIZES.length-1,prefs.size+1);applyPrefs()};
+ $('#a11y-contrast').onclick=()=>{prefs.contrast=prefs.contrast==='high'?'normal':'high';applyPrefs()};
+ $('#a11y-theme').onclick=()=>{prefs.theme=prefs.theme==='dark'?'light':'dark';applyPrefs()};
+ $('#a11y-motion').onclick=()=>{prefs.motion=prefs.motion==='reduced'?'normal':'reduced';applyPrefs()};
+ $('#a11y-reset').onclick=()=>{prefs.size=1;prefs.contrast='normal';prefs.motion='normal';prefs.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';applyPrefs()};
+ applyPrefs();
+}
+
+/* ---------- feedback (saved to the artifact's private database) ---------- */
+async function getDb(){try{return window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){return null}}
+function goFeedback(){
+ const go=()=>{const el=$('#feedback');el&&el.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#fb-name')&&$('#fb-name').focus({preventScroll:true}),500)};
+ if(!$('#page-home').classList.contains('active')){location.hash='home';setTimeout(go,150)}else go();
+}
+function initFeedback(){
+ const form=$('#fb-form'); if(!form)return;
+ const labels=$$('#fb-stars label');
+ const paint=()=>{const v=+(($('input[name=fb-rating]:checked')||{}).value||0);labels.forEach((l,i)=>l.classList.toggle('on',i<v))};
+ $$('input[name=fb-rating]').forEach(r=>r.addEventListener('change',()=>{paint();$('#fb-rate-err').hidden=true}));
+ labels.forEach((l,i)=>{l.addEventListener('mouseenter',()=>labels.forEach((x,j)=>x.classList.toggle('on',j<=i)));l.addEventListener('mouseleave',paint)});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault(); const msg=$('#fb-msg'); msg.innerHTML='';
+  const rating=+(($('input[name=fb-rating]:checked')||{}).value||0);
+  if(!rating){$('#fb-rate-err').hidden=false;$('#fb-r1').focus();return}
+  const entry={name:$('#fb-name').value.trim().slice(0,80),rating,comment:$('#fb-text').value.trim().slice(0,2000),createdAt:Date.now(),page:(NAV.find(n=>n.hash===location.hash.slice(1))||NAV[0]).title};
+  const btn=form.querySelector('button[type=submit]'); btn.disabled=true;
+  try{
+   const db=await getDb(); if(!db)throw new Error('nodb');
+   const user=await window.claude.use('user'); const id=user?await user.id():null; if(!id)throw new Error('nouser');
+   await db.doc('feedback/'+id).set(entry);
+   msg.innerHTML='<div class="msg ok">Thank you! Your feedback has been submitted.</div>';
+   form.reset(); paint();
+  }catch(err){
+   msg.innerHTML='<div class="msg warn">Your feedback could not be saved. Saving works only on the hosted site, for visitors with contributor access. Nothing has been sent.</div>';
+  }
+  btn.disabled=false;
+ });
+}
+async function initAdmin(){
+ const db=await getDb(); if(!db)return;
+ try{
+  const snap=await db.collection('feedback').get();
+  const btn=$('#fb-review'); btn.hidden=false;
+  btn.onclick=async()=>{
+   const s=await db.collection('feedback').get();
+   const rows=s.docs.map(d=>d.data()).sort((a,b)=>b.createdAt-a.createdAt);
+   const avg=rows.length?(rows.reduce((a,r)=>a+r.rating,0)/rows.length).toFixed(1):'–';
+   $('#fb-modal-body').innerHTML=`<p><strong>${rows.length}</strong> submission(s) · average rating <strong>${avg}</strong></p>`+(rows.map(r=>`<div class="fb-item"><div>${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)} · <strong>${esc(r.name||'Anonymous')}</strong> <span class="cap">${new Date(r.createdAt).toLocaleString()}</span></div><p style="margin:6px 0 0">${esc(r.comment||'(no comment)')}</p></div>`).join('')||'<p class="cap">No feedback yet.</p>');
+   $('#fb-overlay').hidden=false; $('#fb-close').focus();
+  };
+ }catch(e){/* not an administrator: review button stays hidden */}
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+ buildNav(); initToolbar();
+ if(!window.__interviews){try{const [a,b]=await Promise.all([fetch('interviews.json').then(r=>r.json()),fetch('reflections.json').then(r=>r.json())]);window.__interviews=a;window.__reflections=b}catch(e){console.warn('data load failed',e)}}
+ renderAll(); route();
+ addEventListener('hashchange',route);
+ $('#menu-btn').addEventListener('click',()=>$('#sidebar').classList.contains('open')?closeNav():openNav());
+ $('#scrim').addEventListener('click',closeNav);
+ $('#fb-close').addEventListener('click',()=>{$('#fb-overlay').hidden=true});
+ $('#fb-overlay').addEventListener('click',e=>{if(e.target.id==='fb-overlay')e.target.hidden=true});
+ initAdmin();
+}
+boot();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
